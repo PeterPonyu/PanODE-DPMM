@@ -5,7 +5,9 @@
 
 Research code for single-cell representation learning with DPMM-regularised autoencoders, ablation variants, external baselines, and figure tooling.
 
-The page https://peterponyu.github.io/PanODE-DPMM/ explains the model with a drawing to try out, and shows how to install and run the code. It is plain HTML in `docs/`. There is no article yet, and the page has no results.
+The page https://peterponyu.github.io/PanODE-DPMM/ explains the model with a drawing to try out, and shows how to install and run the code. It is plain HTML in `docs/`. The page has no results; they are in the preprint:
+
+> Fu Z. *Adaptive Cluster-Count Autoencoders with Dirichlet Process Priors for Geometry-Aware Single-Cell Representation Learning*. bioRxiv preprint (2026). [doi:10.64898/2026.03.26.714611](https://doi.org/10.64898/2026.03.26.714611)
 
 ## Contents
 
@@ -108,4 +110,4 @@ pytest               # run tests before opening a PR
 
 ## Citation
 
-If this repository contributes to your work, cite the software metadata in `CITATION.cff` and the associated manuscript once it is public.
+If this repository contributes to your work, please cite the preprint above; `CITATION.cff` has the details.
