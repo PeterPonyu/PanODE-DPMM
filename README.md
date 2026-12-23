@@ -47,10 +47,10 @@ For single-cell analysis extras:
 pip install -e ".[dev,bio]"
 ```
 
-For optional graph encoder support:
+For optional graph encoder support (PyTorch Geometric does not work with PyTorch 2.16 yet):
 
 ```bash
-pip install -e ".[dev,graph]"
+pip install -e ".[dev,graph]" "torch<2.16"
 ```
 
 ### Optional environment variables

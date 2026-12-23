@@ -76,7 +76,9 @@ python -m benchmarks.runners.benchmark_base \
   --no-early-stopping \
   --series dpmm</pre></div>
 <div class="code"><div class="code-head"><h3>Other methods for comparison</h3></div>
-<pre class="f-code"><span class="c"># on the data set "setty"</span>
+<pre class="f-code"><span class="c"># graph models need PyTorch Geometric</span>
+pip install -e ".[graph]" "torch&lt;2.16"
+<span class="c"># on the data set "setty"</span>
 python -m experiments.run_external_benchmark \
   --datasets setty --epochs 100
 <span class="c"># one table of all results</span>
