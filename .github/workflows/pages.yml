@@ -56,13 +56,17 @@ jobs:
               re.compile(r"neuron differentiation", re.I),
               re.compile(r"win-rate", re.I),
               re.compile(r"ZF Lab", re.I),
+              re.compile(r"\b0\.[1-9]\d{2}\b"),  # a score with three decimals
           ]
+          own_pictures = {root / "mark.svg", root / "og.png"}  # the sign and the preview picture, drawn for the page
+          for address in ("results", "methods", "evidence", "claims"):
+              assert (root / address / "index.html").is_file(), f"address of the earlier page is missing: {address}/"
           if (root / "figures").exists():
               raise SystemExit("leak: docs/figures present")
           for path in root.rglob("*"):
               if path.is_dir():
                   continue
-              if path.suffix.lower() in {".png", ".pdf", ".svg", ".jpg", ".jpeg", ".webp"}:
+              if path.suffix.lower() in {".png", ".pdf", ".svg", ".jpg", ".jpeg", ".webp"} and path not in own_pictures:
                   raise SystemExit(f"leak: binary {path}")
               if path.suffix.lower() not in {".html", ".txt"}:
                   continue
@@ -72,6 +76,18 @@ jobs:
                       raise SystemExit(f"leak: {rx.pattern} in {path}")
           print(f"ok {len(html)} html files, leak-scan clean")
           PY
+      - name: Get the earlier version of the site (December 2026)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: github.event_name != 'pull_request'
+        with:
+          ref: earlier-site
+          path: earlier-site
+          persist-credentials: false
+
+      - name: Put it under earlier/
+        if: github.event_name != 'pull_request'
+        run: rm -rf earlier-site/.git && mv earlier-site docs/earlier
+
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

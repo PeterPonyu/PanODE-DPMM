@@ -5,7 +5,7 @@
 
 Research code for single-cell representation learning with DPMM-regularised autoencoders, ablation variants, external baselines, and figure tooling.
 
-The public companion page is https://peterponyu.github.io/PanODE-DPMM/ . It describes this repository. It is not a journal article and does not host manuscript figures or result tables.
+The page https://peterponyu.github.io/PanODE-DPMM/ explains the model with a drawing to try out, and shows how to install and run the code. It is plain HTML in `docs/`. There is no article yet, and the page has no results.
 
 ## Contents
 
@@ -62,12 +62,12 @@ You can either pass dataset paths explicitly to commands, or set these optional 
 
 ### Common workflows
 
-Run a smoke benchmark:
+Run a smoke benchmark (needs the `bio` extra; `--override-epochs` sets the epochs for every model):
 
 ```bash
 python -m benchmarks.runners.benchmark_base \
   --data-path /path/to/data.h5ad \
-  --epochs 5 \
+  --override-epochs 5 \
   --no-early-stopping \
   --series dpmm
 ```
