@@ -74,7 +74,8 @@ retrain_log.txt
 # ── Refined figure generation artifacts ─────────────────────────────────────
 refined_figures/output/
 
-# ── Duplicate fonts (canonical copy in fonts/) ──────────────────────────────
+# ── Your own Arial files (not a free font, so not part of this repository) ───
+/fonts/
 vcd/fonts/
 
 # ── LaTeX compilation artifacts ─────────────────────────────────────────────
