@@ -43,7 +43,6 @@ from .data_loaders import (  # noqa: F401
     CROSS_DATASETS,
     DYNAMICS_DIR,
     NEW_CROSS_DATASETS,
-    OUTPUT_DIR,
     RESULTS_DIR,
     load_external_csv,
     load_interpretability_csv,
