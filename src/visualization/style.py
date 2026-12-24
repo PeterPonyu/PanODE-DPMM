@@ -43,7 +43,7 @@ logger = logging.getLogger(__name__)
 # ──────────────────────────────────────────────────────────────
 VIS_STYLE: dict = {
     "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "font.sans-serif": ["Arial", "Liberation Sans", "Helvetica", "DejaVu Sans"],
     "font.size": 12,
     "axes.titlesize": 14,
     "axes.titleweight": "normal",
@@ -187,12 +187,14 @@ def apply_style() -> None:
 
 
 def register_project_fonts(font_dir: Path | str | None = None) -> list[str]:
-    """Register local font files so Arial can resolve on clean systems."""
+    """Register your own font files, for example Arial, which this repository does not contain."""
     candidates = []
     if font_dir is not None:
         candidates.append(Path(font_dir))
     else:
         root = Path(__file__).resolve().parents[2]
+        if os.environ.get("PANODE_FONT_DIR"):
+            candidates.append(Path(os.environ["PANODE_FONT_DIR"]))
         candidates.extend(
             [
                 root / "fonts",

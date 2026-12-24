@@ -61,6 +61,7 @@ You can either pass dataset paths explicitly to commands, or set these optional 
 
 - `PANODE_DATASETS_ROOT` — base folder for local `.h5ad` datasets
 - `PANODE_DEFAULT_DATASET` — default dataset file used by benchmark smoke tests
+- `PANODE_FONT_DIR` — folder with your own Arial files. The figures use Arial if it is there or installed, otherwise Liberation Sans or DejaVu Sans; Arial is not a free font and is not part of this repository
 
 ### Common workflows
 

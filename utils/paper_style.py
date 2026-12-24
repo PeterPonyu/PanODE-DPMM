@@ -23,7 +23,7 @@ import matplotlib as mpl
 RCPARAMS = {
     # Font
     "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica", "Liberation Sans"],
+    "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans", "Helvetica"],
     "font.size": 14,
     "axes.titlesize": 16,
     "axes.labelsize": 14,

@@ -158,7 +158,7 @@ def apply_clean_style(font_size=None):
     mpl.rcParams.update(
         {
             "font.family": "sans-serif",
-            "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica", "Liberation Sans"],
+            "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans", "Helvetica"],
             "axes.titleweight": "normal",
             "figure.titleweight": "normal",
             "font.size": base,

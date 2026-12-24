@@ -26,21 +26,24 @@ from src.visualization import save_with_vcd
 
 _log = logging.getLogger(__name__)
 
-# ── Font fallback chain (strict Arial enforcement) ───────────────────────────
+# ── Font fallback chain (Liberation Sans has the letter widths of Arial) ─────
 _FONT_FALLBACK_CHAIN = [
     "Arial",
+    "Liberation Sans",
     "DejaVu Sans",
     "Helvetica",
-    "Liberation Sans",
     "sans-serif",
 ]
 
 
 def _resolve_font_dir() -> Path | None:
-    """Resolve the Arial font directory with a 3-tier fallback.
+    """Find the folder that holds your own Arial files, if there is one.
 
-    1. ``$PANODE_FONT_DIR`` environment variable (CI / other machines)
-    2. ``<repo_root>/fonts/`` (project-relative)
+    Arial is not a free font, so it is not part of this repository. An installed
+    Arial needs no folder. Otherwise:
+
+    1. ``$PANODE_FONT_DIR`` environment variable
+    2. ``<repo_root>/fonts/`` (ignored by Git)
 
     Returns the first existing directory, or ``None``.
     """
