@@ -1,12 +1,11 @@
 /**
- * PanODE-DPMM public companion page.
- * Code description only — no manuscript figures or result tables.
+ * Texts of the earlier PanODE-DPMM page.
  */
 export const SITE = {
   slug: 'PanODE-DPMM',
   navTitle: 'PanODE-DPMM',
   title: 'PanODE-DPMM',
-  kicker: 'Public Python package',
+  kicker: 'Python package',
   lead:
     'Research code for Dirichlet-process-mixture regularised autoencoders, ablation variants, and local evaluation utilities.',
   homepage: 'https://peterponyu.github.io/',
@@ -32,16 +31,6 @@ export const BADGES = {
     href: 'https://peterponyu.github.io/PanODE-DPMM/',
     enabled: true,
   } satisfies BadgeConfig,
-  archive: {
-    label: 'Archive',
-    enabled: false,
-    disabledReason: 'No archive record on this page',
-  } satisfies BadgeConfig,
-  articleDoi: {
-    label: 'Article DOI',
-    enabled: false,
-    disabledReason: 'No article DOI on this page',
-  } satisfies BadgeConfig,
 } as const;
 
 export const ROUTES = [
@@ -49,7 +38,7 @@ export const ROUTES = [
     href: '/results',
     label: 'Package',
     number: '01',
-    blurb: 'Tracked Python modules, benchmarks, and local figure tooling.',
+    blurb: 'Python modules, benchmarks, and figure scripts.',
   },
   {
     href: '/methods',
@@ -61,13 +50,13 @@ export const ROUTES = [
     href: '/evidence',
     label: 'Tests',
     number: '03',
-    blurb: 'pytest, pre-commit, and the public CI workflow.',
+    blurb: 'pytest, pre-commit, and the CI workflow.',
   },
   {
     href: '/claims',
     label: 'Scope',
     number: '04',
-    blurb: 'This page describes the repository. It is not a journal article.',
+    blurb: 'Contents of the repository.',
   },
 ] as const;
 
@@ -76,8 +65,8 @@ export const PACKAGE_ROWS = [
   { path: 'eval_lib/', note: 'Portable evaluation helpers used by local runners' },
   { path: 'benchmarks/', note: 'Smoke and series runners for a caller-supplied .h5ad path' },
   { path: 'experiments/', note: 'Orchestration entry points for optional local jobs' },
-  { path: 'refined_figures/', note: 'Scripts that emit figures on the machine that has the data' },
-  { path: 'model-arch-viewer/', note: 'Optional local Next.js preview; not this public page' },
+  { path: 'refined_figures/', note: 'Figure scripts' },
+  { path: 'model-arch-viewer/', note: 'Next.js viewer of the model architectures' },
   { path: 'tests/', note: 'Automated checks run by pytest and CI' },
 ] as const;
 
@@ -95,14 +84,14 @@ export const PAGE_BINDINGS = {
     pageId: 'dpmm.page.code-home',
     runnerId: 'dpmm.runner.package-sheet',
     dataId: 'dpmm.data.repo-layout',
-    lawId: 'dpmm.law.code-companion-not-article',
+    lawId: 'dpmm.law.home',
     sharedRunner: 'chrome.dpmm-code-sheet',
   },
   results: {
     pageId: 'dpmm.page.package',
     runnerId: 'dpmm.runner.module-inventory',
     dataId: 'dpmm.data.tracked-python-tree',
-    lawId: 'dpmm.law.no-hosted-result-panels',
+    lawId: 'dpmm.law.package',
     sharedRunner: 'chrome.dpmm-code-sheet',
   },
   methods: {
@@ -116,14 +105,14 @@ export const PAGE_BINDINGS = {
     pageId: 'dpmm.page.tests',
     runnerId: 'dpmm.runner.pytest-ci',
     dataId: 'dpmm.data.workflow-ci-yml',
-    lawId: 'dpmm.law.ci-is-not-a-result-table',
+    lawId: 'dpmm.law.tests',
     sharedRunner: 'chrome.dpmm-code-sheet',
   },
   claims: {
     pageId: 'dpmm.page.scope',
-    runnerId: 'dpmm.runner.site-boundary',
+    runnerId: 'dpmm.runner.scope',
     dataId: 'dpmm.data.companion-copy',
-    lawId: 'dpmm.law.no-manuscript-on-pages',
+    lawId: 'dpmm.law.scope',
     sharedRunner: 'chrome.dpmm-code-sheet',
   },
 } as const satisfies Record<string, PageBinding>;

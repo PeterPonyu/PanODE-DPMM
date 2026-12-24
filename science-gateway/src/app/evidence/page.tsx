@@ -1,15 +1,13 @@
 import PageShell from '@/components/PageShell';
 import { PAGE_BINDINGS } from '@/lib/site';
 
-/** Unique page module: tests and CI, not a result table. */
 const EVIDENCE = PAGE_BINDINGS.evidence;
 
 export default function DpmmTestsPage() {
   return (
     <PageShell title="Tests" kicker="Automated checks">
       <p>
-        The public workflow <code>.github/workflows/ci.yml</code> runs the repository test suite.
-        That badge reports job status. It is not a scientific scoreboard.
+        The workflow <code>.github/workflows/ci.yml</code> runs the test suite.
       </p>
       <pre className="cmd">
         <code>{`pre-commit install

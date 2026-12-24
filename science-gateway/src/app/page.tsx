@@ -12,11 +12,8 @@ export default function DpmmCodeHomePage() {
       <p className="lead">{SITE.lead}</p>
 
       <aside className="scope-box">
-        <h2>What this page is</h2>
-        <p>
-          A companion for the public GitHub tree. It lists install commands and module paths. It
-          does not host manuscript figures, result tables, or an article DOI.
-        </p>
+        <h2>Contents</h2>
+        <p>Installation commands and module paths of the GitHub repository.</p>
       </aside>
 
       <section className="sheet-grid">

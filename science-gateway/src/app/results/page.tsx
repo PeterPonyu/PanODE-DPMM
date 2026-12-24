@@ -1,15 +1,13 @@
 import PageShell from '@/components/PageShell';
 import { PACKAGE_ROWS, PAGE_BINDINGS } from '@/lib/site';
 
-/** Unique page module: tracked package inventory, no hosted result panels. */
 const RESULTS = PAGE_BINDINGS.results;
 
 export default function DpmmPackagePage() {
   return (
-    <PageShell title="Package" kicker="Tracked tree">
+    <PageShell title="Package" kicker="Directories">
       <p>
-        The public repository is a Python package plus local runners. Figure scripts stay in the
-        tree so a clone can render locally; this site does not publish those outputs.
+        The repository contains a Python package, benchmark runners, and figure scripts.
       </p>
       <dl className="pkg-list">
         {PACKAGE_ROWS.map((row) => (
