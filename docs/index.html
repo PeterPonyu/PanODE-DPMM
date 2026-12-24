@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PanODE-DPMM: autoencoders whose latent space falls into groups</title>
+<title>PanODE-DPMM: Dirichlet process mixture autoencoders for single-cell data</title>
 <script src="theme.js"></script>
-<meta name="description" content="Research code for single-cell autoencoders with a Dirichlet process mixture in the latent space: groups of cells without a fixed number.">
+<meta name="description" content="Python code for autoencoders of single-cell data with a Dirichlet process mixture in the latent space, which infers the number of cell groups.">
 <link rel="canonical" href="https://peterponyu.github.io/PanODE-DPMM/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PanODE-DPMM">
-<meta property="og:title" content="PanODE-DPMM: autoencoders whose latent space falls into groups">
-<meta property="og:description" content="Research code for single-cell autoencoders with a Dirichlet process mixture in the latent space: groups of cells without a fixed number.">
+<meta property="og:title" content="PanODE-DPMM: Dirichlet process mixture autoencoders for single-cell data">
+<meta property="og:description" content="Python code for autoencoders of single-cell data with a Dirichlet process mixture in the latent space, which infers the number of cell groups.">
 <meta property="og:url" content="https://peterponyu.github.io/PanODE-DPMM/">
 <meta property="og:image" content="https://peterponyu.github.io/PanODE-DPMM/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Clouds of made-up cells: groups of different size opened one after another by a Dirichlet process">
+<meta property="og:image:alt" content="Simulated cells in groups of different size, drawn from a Dirichlet process">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1116" media="(prefers-color-scheme: dark)">
@@ -27,93 +27,93 @@
 <a class="f-skip" href="#main">Skip to the content</a>
 <header class="f-head"><div class="f-wrap">
 <a class="f-brand" href="./"><img src="mark.svg" alt="" width="30" height="30">PanODE-DPMM</a>
-<nav class="f-nav" aria-label="On this page"><a href="#parts" data-kind="methods">How it works</a><a href="#run" data-kind="code"><span>Install<span class="wide"> and run</span></span></a><a href="#output" data-kind="data"><span><span class="wide">What comes out</span><span class="narrow">Output</span></span></a><a href="#related" data-kind="methods"><span>Related<span class="wide"> pages</span></span></a><a href="https://github.com/PeterPonyu/PanODE-DPMM">GitHub</a></nav>
+<nav class="f-nav" aria-label="On this page"><a href="#parts" data-kind="methods">Method</a><a href="#run" data-kind="code"><span>Install<span class="wide">ation</span></span></a><a href="#output" data-kind="data"><span>Output</span></a><a href="#related" data-kind="methods"><span>Related<span class="wide"> pages</span></span></a><a href="https://github.com/PeterPonyu/PanODE-DPMM">GitHub</a></nav>
 <button class="f-theme" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </div></header>
 <main id="main">
 <div class="f-wrap top" data-kind="methods">
-<div class="f-head-block"><h1>PanODE-DPMM: groups of cells,<br> as many as the data ask for</h1>
-<p class="f-lead">PanODE-DPMM is research code for autoencoders of single-cell data whose latent space falls into groups. The groups come from a Dirichlet process mixture, which does not need their number beforehand: add cells, move the slider and see new groups open.</p></div>
-<div class="go"><p>Version 0.1.0, Python 3.10 or newer, MIT licence</p><div class="f-row"><a class="f-btn" href="#run">Install and run</a><a class="f-btn is-quiet" href="https://github.com/PeterPonyu/PanODE-DPMM">Code on GitHub</a></div></div>
+<div class="f-head-block"><h1>PanODE-DPMM: Dirichlet process<br> mixture autoencoders</h1>
+<p class="f-lead">PanODE-DPMM contains autoencoders for single-cell data with a Dirichlet process mixture in the latent space. The number of cell groups is inferred from the data.</p></div>
+<div class="go"><p>Version 0.1.0, Python 3.10 or newer, MIT licence</p><div class="f-row"><a class="f-btn" href="#run">Installation</a><a class="f-btn is-quiet" href="https://github.com/PeterPonyu/PanODE-DPMM">Code on GitHub</a></div></div>
 <figure class="f-stage" id="drawing">
 <div class="dp">
-<svg class="plane" role="img" aria-label="Made-up cells in a plane. Each group is a cloud with its own centre and spread, labelled with its number of cells. New cells join large groups more often, and now and then one opens a new group."></svg>
+<svg class="plane" role="img" aria-label="Simulated cells in a plane. Each group is a cloud with its own centre and spread, labelled with its number of cells."></svg>
 <div class="dp-side">
 <p class="count" aria-live="polite"><b><span data-groups>7</span> <span data-word>groups</span></b> <span>among <span data-cells>80</span> cells</span></p>
-<svg class="growth" role="img" aria-label="Number of groups against number of cells: it keeps growing, but more and more slowly."></svg>
+<svg class="growth" role="img" aria-label="Number of groups against number of cells"></svg>
 <div class="sign"><span><i></i>this run</span><span><i></i>average of many runs</span></div>
-<div class="dial"><label for="alpha">Concentration <output for="alpha">1.0</output></label><input class="f-slider" id="alpha" type="range" min="-1" max="1" step="0.02" value="0"><div class="ticks"><span>0.1</span><span>1, as in the code</span><span>10</span></div></div>
-<div class="f-row"><button type="button" class="f-btn" data-add>Add 10 cells</button><button type="button" class="f-btn is-quiet" data-new>Start again</button></div>
+<div class="dial"><label for="alpha">Concentration <output for="alpha">1.0</output></label><input class="f-slider" id="alpha" type="range" min="-1" max="1" step="0.02" value="0"><div class="ticks"><span>0.1</span><span>1 (default)</span><span>10</span></div></div>
+<div class="f-row"><button type="button" class="f-btn" data-add>Add 10 cells</button><button type="button" class="f-btn is-quiet" data-new>Reset</button></div>
 </div>
 </div>
-<div class="next"><div><span>The next cell joins a group with a chance of <b data-join>98.8 %</b>, larger groups more often</span><span>and opens a new one with <b data-open>1.2 %</b></span></div><div class="bar" aria-hidden="true"></div></div>
-<figcaption>Drawing, not data. Cells arrive one after another. Each joins a group with a chance in proportion to its size, or opens a new one with a chance set by the concentration; your browser draws these chances afresh with every cell. The package fits the same kind of mixture to the latent positions of real cells, with concentration 1 and at most 50 groups.</figcaption>
-<noscript><p>The drawing needs JavaScript. The rest of the page does not.</p></noscript>
+<div class="next"><div><span>Probability that the next cell joins an existing group: <b data-join>98.8 %</b></span><span>opens a new group: <b data-open>1.2 %</b></span></div><div class="bar" aria-hidden="true"></div></div>
+<figcaption>Illustration with simulated cells. Each new cell joins a group with a probability proportional to the size of the group, or opens a new group with a probability set by the concentration. The package fits this type of mixture to the latent positions of cells, with concentration 1 and at most 50 groups.</figcaption>
+<noscript><p>The illustration requires JavaScript.</p></noscript>
 </figure>
 </div>
 
 <section class="f-section" id="parts" data-kind="methods"><div class="f-wrap">
-<h2>How the model finds its groups</h2>
-<dl class="parts"><div><dt>Autoencoder first</dt><dd>An encoder turns the expression of a cell into ten numbers and a decoder rebuilds the expression from them. DPMM-Base trains only this for the first 90&nbsp;% of the epochs.</dd></div>
-<div><dt>Then the groups</dt><dd>A Dirichlet process mixture is fitted to the latent positions of all training cells. Every group has its own centre and its own spread in each dimension. The fit is repeated every ten epochs.</dd></div>
-<div><dt>Pull towards the groups</dt><dd>From then on the loss also counts how badly the cells fit the mixture. Cells move towards their groups while the decoder still has to rebuild their expression.</dd></div>
-<div><dt>Variants of the same model</dt><dd><code>DPMM-Transformer</code> has attention in the encoder, <code>DPMM-Contrastive</code> adds momentum contrast and <code>DPMM-FM</code> flow matching. <code>Pure-AE</code> is the autoencoder without groups, for comparison.</dd></div></dl>
+<h2>Method</h2>
+<dl class="parts"><div><dt>Autoencoder</dt><dd>An encoder maps the expression of a cell to ten latent dimensions, and a decoder reconstructs the expression. DPMM-Base trains only the autoencoder for the first 90&nbsp;% of the epochs.</dd></div>
+<div><dt>Mixture</dt><dd>A Dirichlet process mixture is fitted to the latent positions of all training cells. Each group has its own centre and its own spread in each dimension. The fit is repeated every ten epochs.</dd></div>
+<div><dt>Joint loss</dt><dd>After the first fit, the loss contains the fit of the cells to the mixture in addition to the reconstruction.</dd></div>
+<div><dt>Variants</dt><dd><code>DPMM-Transformer</code> uses attention in the encoder, <code>DPMM-Contrastive</code> adds momentum contrast and <code>DPMM-FM</code> flow matching. <code>Pure-AE</code> is the autoencoder without a mixture.</dd></div></dl>
 </div></section>
 
 <section class="f-section" id="run" data-kind="code"><div class="f-wrap">
-<h2>Install and run</h2><p class="intro">The code is used from a clone of the repository and needs Python 3.10 or newer. Your data are an AnnData file (<code>.h5ad</code>) with raw counts. Give its path with each run, or set <code>PANODE_DATASETS_ROOT</code> to the folder that holds your files.</p>
+<h2>Installation and use</h2><p class="intro">The code is used from a clone of the repository and requires Python 3.10 or newer. The input is an AnnData file (<code>.h5ad</code>) with raw counts. Its path is an argument of each run; <code>PANODE_DATASETS_ROOT</code> sets a common data folder.</p>
 <div class="codes">
 <div class="code"><div class="code-head"><h3>Install</h3></div>
 <pre class="f-code">git clone https://github.com/PeterPonyu/PanODE-DPMM.git
 cd PanODE-DPMM
 <span class="c"># bio: scanpy and anndata</span>
 pip install -e ".[dev,bio]"</pre></div>
-<div class="code"><div class="code-head"><h3>First run</h3></div>
+<div class="code"><div class="code-head"><h3>Example</h3></div>
 <pre class="f-code"><span class="c"># four models, five epochs</span>
 python -m benchmarks.runners.benchmark_base \
   --data-path /path/to/data.h5ad \
   --override-epochs 5 \
   --no-early-stopping \
   --series dpmm</pre></div>
-<div class="code"><div class="code-head"><h3>Other methods for comparison</h3></div>
-<pre class="f-code"><span class="c"># graph models need PyTorch Geometric</span>
+<div class="code"><div class="code-head"><h3>Baselines</h3></div>
+<pre class="f-code"><span class="c"># graph models: PyTorch Geometric</span>
 pip install -e ".[graph]" "torch&lt;2.16"
 <span class="c"># on the data set "setty"</span>
 python -m experiments.run_external_benchmark \
   --datasets setty --epochs 100
 <span class="c"># one table of all results</span>
 python -m experiments.merge_external_results</pre></div>
-<div class="code"><div class="code-head"><h3>Earlier runs and tests</h3></div>
+<div class="code"><div class="code-head"><h3>Run history and tests</h3></div>
 <pre class="f-code"><span class="c"># the last ten runs</span>
 python -m benchmarks.run_manifest --last 10
 
-<span class="c"># the tests of the repository</span>
+<span class="c"># tests</span>
 pytest</pre></div>
 </div>
 </div></section>
 
 <section class="f-section" id="output" data-kind="data"><div class="f-wrap">
-<h2>What comes out</h2><p class="intro">A run writes to <code>benchmarks/benchmark_results/</code>. The file names carry the name of your data, the number of cells, the settings and the time. From Python, the trained model gives the arrays.</p>
-<div class="f-tablebox"><table class="f-table is-stack"><thead><tr><th scope="col">File or call</th><th scope="col">Shape</th><th scope="col">What it holds</th></tr></thead><tbody>
-<tr><td class="is-call"><code>models/…​.pt</code></td><td class="is-shape">one per model</td><td class="is-main">The trained weights, with <code>…_history.json</code>: the loss and its parts for every epoch.</td></tr>
-<tr><td class="is-call"><code>base/csv/dpmm/results_….csv</code></td><td class="is-shape">one row per model</td><td class="is-main">Training time, size of the model and the scores of its latent space.</td></tr>
-<tr><td class="is-call"><code>base/meta/dpmm/run_….json</code></td><td class="is-shape">one per run</td><td class="is-main">All settings of the run. <code>run_manifest.jsonl</code> lists every run.</td></tr>
-<tr><td class="is-call"><code>base/plots/dpmm/umap_….png</code></td><td class="is-shape">one panel per model</td><td class="is-main">The latent spaces as UMAP, and a bar chart of the scores next to it.</td></tr>
-<tr><td class="is-call"><code>model.<wbr>extract_latent(loader)["latent"]</code></td><td class="is-shape">cells × 10</td><td class="is-main">The latent space, one row per cell.</td></tr>
-<tr><td class="is-call"><code>model.<wbr>dpmm_params["means"]</code></td><td class="is-shape">50 × 10</td><td class="is-main">The centre of every group; <code>"covariances"</code> has the same shape and holds the spread.</td></tr>
-<tr><td class="is-call"><code>model.<wbr>dpmm_params["weights"]</code></td><td class="is-shape">50</td><td class="is-main">The share of every group. Groups that no cell needs have a share near 0.</td></tr>
+<h2>Output</h2><p class="intro">A run writes to <code>benchmarks/benchmark_results/</code>. The file names contain the name of the data, the number of cells, the settings and the time. In Python, the trained model returns the arrays.</p>
+<div class="f-tablebox"><table class="f-table is-stack"><thead><tr><th scope="col">File or call</th><th scope="col">Shape</th><th scope="col">Content</th></tr></thead><tbody>
+<tr><td class="is-call"><code>models/…​.pt</code></td><td class="is-shape">one per model</td><td class="is-main">Trained weights; <code>…_history.json</code> contains the loss and its terms for each epoch.</td></tr>
+<tr><td class="is-call"><code>base/csv/dpmm/results_….csv</code></td><td class="is-shape">one row per model</td><td class="is-main">Training time, model size and scores of the latent space.</td></tr>
+<tr><td class="is-call"><code>base/meta/dpmm/run_….json</code></td><td class="is-shape">one per run</td><td class="is-main">Settings of the run; <code>run_manifest.jsonl</code> lists all runs.</td></tr>
+<tr><td class="is-call"><code>base/plots/dpmm/umap_….png</code></td><td class="is-shape">one panel per model</td><td class="is-main">UMAP plots of the latent spaces and a bar chart of the scores.</td></tr>
+<tr><td class="is-call"><code>model.<wbr>extract_latent(loader)["latent"]</code></td><td class="is-shape">cells × 10</td><td class="is-main">Latent space, one row per cell.</td></tr>
+<tr><td class="is-call"><code>model.<wbr>dpmm_params["means"]</code></td><td class="is-shape">50 × 10</td><td class="is-main">Centres of the groups; <code>"covariances"</code> has the same shape and contains the spread.</td></tr>
+<tr><td class="is-call"><code>model.<wbr>dpmm_params["weights"]</code></td><td class="is-shape">50</td><td class="is-main">Weights of the groups; unused groups have a weight near 0.</td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="f-section" id="about"><div class="f-wrap f-two is-even">
-<div id="related"><h2>Where it belongs</h2><p class="intro">PanODE-DPMM is one of several method packages by the same author. The pages below hold what you need before and after a run.</p>
-<ul class="related"><li data-kind="data"><a class="f-link" href="/scportal/datasets/">Data sets</a><span>Public single-cell studies with their GEO numbers, to try it on.</span></li>
-<li data-kind="metrics"><a class="f-link" href="/liora-ui/metrics/">Metrics</a><span>What the scores of a latent space measure.</span></li>
-<li data-kind="methods"><a class="f-link" href="/PanODE-Topic/">PanODE-Topic</a><span>The sister project: every cell as a mixture of topics.</span></li>
-<li data-kind="methods"><a class="f-link" href="/MoCoO/">MoCoO</a><span>A count model with momentum contrast and a neural ODE.</span></li>
-<li data-kind="code"><a class="f-link" href="/#soft">All packages</a><span>The published methods, each with its paper and its code.</span></li></ul></div>
-<div><h2>Requirements, licence, code</h2>
-<dl class="f-facts"><div><dt>Version</dt><dd>0.1.0</dd></div><div><dt>Python</dt><dd>3.10 or newer</dd></div><div><dt>PyTorch</dt><dd>2.2 or newer</dd></div><div><dt>Also needed</dt><dd>torchdiffeq, scikit-learn, SciPy, NumPy, pandas, matplotlib, seaborn</dd></div><div><dt>Optional</dt><dd>scanpy and anndata (<code>bio</code>), PyTorch Geometric (<code>graph</code>)</dd></div><div><dt>Licence</dt><dd><a href="https://github.com/PeterPonyu/PanODE-DPMM/blob/main/LICENSE">MIT</a></dd></div><div><dt>Code</dt><dd><a href="https://github.com/PeterPonyu/PanODE-DPMM">PeterPonyu/<wbr>PanODE-DPMM</a></dd></div><div><dt>How to cite</dt><dd>Fu, Z. (2026). <i>Adaptive Cluster-Count Autoencoders with Dirichlet Process Priors for Geometry-Aware Single-Cell Representation Learning.</i> bioRxiv preprint. <a href="https://doi.org/10.64898/2026.03.26.714611">doi:10.64898/<wbr>2026.03.26.714611</a></dd></div></dl></div>
+<div id="related"><h2>Related pages</h2>
+<ul class="related"><li data-kind="data"><a class="f-link" href="/scportal/datasets/">Data sets</a><span>Public single-cell data sets with GEO accessions.</span></li>
+<li data-kind="metrics"><a class="f-link" href="/liora-ui/metrics/">Metrics</a><span>Definitions of latent space scores.</span></li>
+<li data-kind="methods"><a class="f-link" href="/PanODE-Topic/">PanODE-Topic</a><span>Neural topic models.</span></li>
+<li data-kind="methods"><a class="f-link" href="/MoCoO/">MoCoO</a><span>Momentum contrast and neural ODEs for counts.</span></li>
+<li data-kind="code"><a class="f-link" href="/#soft">All packages</a><span>Published methods with articles and code.</span></li></ul></div>
+<div><h2>Requirements and citation</h2>
+<dl class="f-facts"><div><dt>Version</dt><dd>0.1.0</dd></div><div><dt>Python</dt><dd>3.10 or newer</dd></div><div><dt>PyTorch</dt><dd>2.2 or newer</dd></div><div><dt>Dependencies</dt><dd>torchdiffeq, scikit-learn, SciPy, NumPy, pandas, matplotlib, seaborn</dd></div><div><dt>Optional</dt><dd>scanpy and anndata (<code>bio</code>), PyTorch Geometric (<code>graph</code>)</dd></div><div><dt>Licence</dt><dd><a href="https://github.com/PeterPonyu/PanODE-DPMM/blob/main/LICENSE">MIT</a></dd></div><div><dt>Code</dt><dd><a href="https://github.com/PeterPonyu/PanODE-DPMM">PeterPonyu/<wbr>PanODE-DPMM</a></dd></div><div><dt>Citation</dt><dd>Fu, Z. (2026). <i>Adaptive Cluster-Count Autoencoders with Dirichlet Process Priors for Geometry-Aware Single-Cell Representation Learning.</i> bioRxiv preprint. <a href="https://doi.org/10.64898/2026.03.26.714611">doi:10.64898/<wbr>2026.03.26.714611</a></dd></div></dl></div>
 </div></section>
 </main>
 <footer class="f-foot"><div class="f-wrap"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/PanODE-DPMM">Code on GitHub</a><a href="https://github.com/PeterPonyu/PanODE-DPMM/blob/main/LICENSE">MIT licence</a><a href="/PanODE-DPMM/earlier/">Earlier version of this site</a></div></footer>

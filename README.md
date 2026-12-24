@@ -3,9 +3,12 @@
 [![CI](https://github.com/PeterPonyu/PanODE-DPMM/actions/workflows/ci.yml/badge.svg)](https://github.com/PeterPonyu/PanODE-DPMM/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Research code for single-cell representation learning with DPMM-regularised autoencoders, ablation variants, external baselines, and figure tooling.
+Autoencoders for single-cell data with a Dirichlet process mixture in the latent space, with ablation variants, external baselines and
+figure scripts.
 
-The page https://peterponyu.github.io/PanODE-DPMM/ explains the model with a drawing to try out, and shows how to install and run the code. It is plain HTML in `docs/`. The page has no results; they are in the preprint:
+Project page with an interactive illustration: <https://peterponyu.github.io/PanODE-DPMM/>
+
+Preprint:
 
 > Fu Z. *Adaptive Cluster-Count Autoencoders with Dirichlet Process Priors for Geometry-Aware Single-Cell Representation Learning*. bioRxiv preprint (2026). [doi:10.64898/2026.03.26.714611](https://doi.org/10.64898/2026.03.26.714611)
 
@@ -23,7 +26,7 @@ The page https://peterponyu.github.io/PanODE-DPMM/ explains the model with a dra
 PanODE-DPMM/
 ├── models/                Core PanODE-DPMM model implementations
 ├── eval_lib/              Portable evaluation and baseline library
-├── benchmarks/            Internal benchmarking, validation, and figure helpers
+├── benchmarks/            Benchmarking, validation, and figure helpers
 ├── experiments/           Experiment orchestration and result-merging utilities
 ├── refined_figures/       Figure generation pipeline
 ├── scripts/               Dataset prep and experiment refresh helpers
@@ -49,7 +52,7 @@ For single-cell analysis extras:
 pip install -e ".[dev,bio]"
 ```
 
-For optional graph encoder support (PyTorch Geometric does not work with PyTorch 2.16 yet):
+For the optional graph encoder (PyTorch Geometric with PyTorch before 2.16):
 
 ```bash
 pip install -e ".[dev,graph]" "torch<2.16"
@@ -61,7 +64,7 @@ You can either pass dataset paths explicitly to commands, or set these optional 
 
 - `PANODE_DATASETS_ROOT` — base folder for local `.h5ad` datasets
 - `PANODE_DEFAULT_DATASET` — default dataset file used by benchmark smoke tests
-- `PANODE_FONT_DIR` — folder with your own Arial files. The figures use Arial if it is there or installed, otherwise Liberation Sans or DejaVu Sans; Arial is not a free font and is not part of this repository
+- `PANODE_FONT_DIR` — optional folder with Arial files; without Arial, the figures use Liberation Sans or DejaVu Sans
 
 ### Common workflows
 
@@ -111,4 +114,4 @@ pytest               # run tests before opening a PR
 
 ## Citation
 
-If this repository contributes to your work, please cite the preprint above; `CITATION.cff` has the details.
+Please cite the preprint above; `CITATION.cff` contains the record.

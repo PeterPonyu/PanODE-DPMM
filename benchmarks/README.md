@@ -1,13 +1,13 @@
 # Benchmarking
 
-`benchmarks/` contains the internal PanODE-DPMM benchmark pipeline, biological validation helpers, and figure-composition utilities used by the local analysis workflow.
+`benchmarks/` contains the PanODE-DPMM benchmark pipeline, biological validation helpers and figure utilities.
 
-## What is active
+## Contents
 
 - `config.py` — shared benchmark defaults and canonical output paths
 - `dataset_registry.py` / `model_registry.py` — dataset and model catalogues
 - `data_utils.py`, `train_utils.py`, `metrics_utils.py` — shared pipeline helpers
-- `runners/` — benchmark entry points for internal model comparisons
+- `runners/` — benchmark entry points for model comparisons
 - `biological_validation/` — downstream latent, perturbation, and enrichment analyses
 - `figure_generators/` — helper modules used by the local figure pipeline
 - `run_manifest.py` — browse and compare locally generated benchmark runs
@@ -19,7 +19,7 @@ External baseline benchmarking should use:
 - `experiments/run_external_benchmark.py`
 - `eval_lib.baselines.registry`
 
-Legacy compatibility code still exists under `benchmarks/external_model_registry.py` and `benchmarks/external_models/`, but new runs should go through the `experiments/` pipeline.
+`benchmarks/external_model_registry.py` and `benchmarks/external_models/` provide compatibility with earlier runs.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ python -m benchmarks.run_manifest --last 10
 
 ## Output policy
 
-Outputs under these paths are generated locally and intentionally **not** versioned:
+Outputs under these paths are generated locally and are not versioned:
 
 - `benchmarks/benchmark_results/`
 - `benchmarks/paper_figures/`

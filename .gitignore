@@ -134,7 +134,7 @@ Rplots.pdf
 .omx/
 .claude/
 
-# --- AI assistant / agent session artifacts (local only, never public) ---
+# --- Local tools ---
 .cursor/
 .cursor.cloud
 .cursorignore
