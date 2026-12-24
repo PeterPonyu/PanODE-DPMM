@@ -14,6 +14,9 @@ import pandas as pd
 # ═══════════════════════════════════════════════════════════════════════════════
 # Paths  (single source of truth — imported from benchmarks.config)
 # ═══════════════════════════════════════════════════════════════════════════════
+from benchmarks.config import (
+    BIO_RESULTS_DIR as BIO_RESULTS,  # noqa: F401  — used by the figure modules
+)
 from benchmarks.config import DEFAULT_OUTPUT_DIR as RESULTS_DIR
 from benchmarks.config import DYNAMICS_DIR
 
