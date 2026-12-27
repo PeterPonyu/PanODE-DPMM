@@ -1,0 +1,104 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+*.egg
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ── Environment ──────────────────────────────────────────────────────────────
+.conda/
+.venv/
+.env
+.env.*
+!.env.example
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Node / Next.js ───────────────────────────────────────────────────────────
+node_modules/
+.next/
+model-arch-viewer/.next/
+model-arch-viewer/node_modules/
+model-arch-viewer/tsconfig.tsbuildinfo
+model-arch-viewer/README.md
+model-arch-viewer/public/statistical
+model-arch-viewer/public/subplots/*
+!model-arch-viewer/public/subplots/.gitkeep
+
+
+# ── Local benchmark / experiment outputs (regenerable) ──────────────────────
+benchmarks/benchmark_results/**
+!benchmarks/benchmark_results/
+!benchmarks/benchmark_results/README.md
+benchmarks/training_dynamics_results/
+benchmarks/biological_validation/results/
+benchmarks/paper_figures/
+experiments/results/**
+!experiments/results/
+!experiments/results/README.md
+lightning_logs/
+metrics/latent_extensions/results/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+retrain_log.txt
+
+# ── Refined figure generation artifacts ─────────────────────────────────────
+refined_figures/output/
+
+# ── Your own Arial files (not a free font, so not part of this repository) ───
+/fonts/
+vcd/fonts/
+
+# ── LaTeX compilation artifacts ─────────────────────────────────────────────
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+*.vrb
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+*.tex
+*.bib
+*.sty
+*.cls
+*.bst
+*.synctex(busy)
+*.lof
+*.lot
+article/
+paper/
+latex/
+
+Rplots.pdf
+
+# --- Local tools ---
+.credentials/
+credentials/
+credentials.*
+*.pem
+*.key
