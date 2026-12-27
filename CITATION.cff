@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the preprint in preferred-citation."
+title: "PanODE-DPMM"
+type: software
+authors:
+  - name: "PanODE-DPMM contributors"
+abstract: "Research code for single-cell representation learning with DPMM-regularised autoencoders, ablation variants, external baselines, and publication figure tooling."
+repository-code: "https://github.com/PeterPonyu/PanODE-DPMM"
+url: "https://github.com/PeterPonyu/PanODE-DPMM"
+license: MIT
+version: 0.1.0
+date-released: 2026-03-30
+preferred-citation:
+  type: article
+  title: "Adaptive Cluster-Count Autoencoders with Dirichlet Process Priors for Geometry-Aware Single-Cell Representation Learning"
+  authors:
+    - family-names: "Fu"
+      given-names: "Zeyu"
+      orcid: "https://orcid.org/0009-0001-8329-0108"
+  journal: "bioRxiv"
+  month: 3
+  year: 2026
+  status: preprint
+  doi: "10.64898/2026.03.26.714611"
